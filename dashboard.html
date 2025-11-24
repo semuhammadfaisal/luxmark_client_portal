@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXMARK - Client Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard-styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container-fluid px-4">
+            <div class="navbar-brand">
+                <h4 class="mb-0 text-primary fw-bold">LUXMARK</h4>
+                <small class="text-muted">Client Dashboard</small>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <div class="notification-bell">
+                    <i class="fas fa-bell text-muted"></i>
+                    <span class="notification-badge">2</span>
+                </div>
+                <button class="btn btn-outline-primary btn-sm" onclick="logout()">
+                    <i class="fas fa-sign-out-alt me-1"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid px-4 py-4" id="dashboardContent" style="display: none;">
+        <div class="row g-4">
+            <!-- Left Column -->
+            <div class="col-lg-8">
+                <!-- Client Overview -->
+                <div class="card mb-4 client-overview-card">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="avatar-container me-4">
+                                <img id="clientAvatar" class="avatar" src="assets/images/clientimage_awais.jpg" alt="Client Avatar">
+                                <div class="status-indicator online"></div>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h3 class="mb-1" id="clientName">Awais Haider</h3>
+                                        <p class="text-muted mb-1"><strong>CNIC:</strong> <span id="clientCnic">16101-3121709-1</span></p>
+                                        <p class="text-muted mb-1"><strong>Address:</strong> <span id="clientAddress">Vpo babuzai, Moh: Barth khel babuzai Teh: Katlang District:Mardan</span></p>
+                                        <p class="text-muted mb-0"><strong>Member Since:</strong> <span id="memberSince">Nov 2025</span></p>
+                                    </div>
+                                    <div class="client-actions">
+                                        <button class="btn btn-sm btn-outline-primary me-2" title="Download Receipt">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-success" title="Contact Agent">
+                                            <i class="fas fa-phone"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Progress Indicators -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-3">
+                        <div class="stat-card gradient-primary">
+                            <div class="stat-icon">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                            <div class="stat-value" id="paymentProgress">17%</div>
+                            <div class="stat-label">Payment Progress</div>
+                            <div class="stat-trend">+2% this month</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card gradient-info">
+                            <div class="stat-icon">
+                                <i class="fas fa-list-ol"></i>
+                            </div>
+                            <div class="stat-value" id="totalInstallments">3</div>
+                            <div class="stat-label">Total Installments</div>
+                            <div class="stat-trend">Down payment</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card gradient-success">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-value text-success" id="paidInstallments">1</div>
+                            <div class="stat-label">Paid Installments</div>
+                            <div class="stat-trend">On time</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card gradient-warning">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-value text-warning" id="remainingInstallments">2</div>
+                            <div class="stat-label">Remaining</div>
+                            <div class="stat-trend">Due soon</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Summary -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-credit-card me-2"></i>Payment Summary</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="summary-item">
+                                    <span class="summary-label">Plot Price</span>
+                                    <span class="summary-value">Rs. <span id="plotPrice">3,495,000</span></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="summary-item">
+                                    <span class="summary-label">Down Payment (after discount)</span>
+                                    <span class="summary-value">Rs. <span id="downPayment">600,000</span></span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-section mb-3">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="fw-medium">Down Payment Progress</span>
+                                <span class="text-muted">Rs. <span id="paidAmount">100,000</span> / Rs. <span id="totalDownPayment">600,000</span></span>
+                            </div>
+                            <div class="progress mb-2">
+                                <div class="progress-bar bg-primary" id="progressBar" style="width: 17%"></div>
+                            </div>
+                            <small class="text-muted"><span id="remainingInstallmentsText">2</span> Installments Remaining</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Complete Payment Schedule -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-calendar-check me-2"></i>Complete Payment Schedule</h5>
+                    </div>
+                    <div class="card-body">
+                        <!-- Down Payment Schedule -->
+                        <h6 class="text-primary mb-3">Down Payment Schedule</h6>
+                        <div class="schedule-list mb-4" id="downPaymentSchedule">
+                            <!-- Will be populated by JavaScript -->
+                        </div>
+                        
+                        <hr>
+                        
+                        <!-- Quarterly Installments -->
+                        <h6 class="text-info mb-3">Quarterly Installments (Post-Down Payment)</h6>
+                        <div class="schedule-list" id="quarterlySchedule">
+                            <!-- Will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="col-lg-4">
+                <!-- Quarterly Payment Plan -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-calendar-alt me-2"></i>Quarterly Payment Plan</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="plan-item">
+                            <span class="plan-label">Quarterly Amount</span>
+                            <span class="plan-value">Rs. <span id="quarterlyAmount">175,000</span></span>
+                        </div>
+                        <div class="plan-item">
+                            <span class="plan-label">Total Quarters</span>
+                            <span class="plan-value"><span id="totalQuarters">15</span></span>
+                        </div>
+                        <div class="plan-item">
+                            <span class="plan-label">Final Installment</span>
+                            <span class="plan-value">Rs. <span id="finalInstallment">180,000</span></span>
+                        </div>
+                        <div class="plan-item">
+                            <span class="plan-label">Status</span>
+                            <span class="badge bg-warning" id="quarterlyStatus">Pending Downpayment</span>
+                        </div>
+                        <hr>
+                        <div class="plan-item">
+                            <span class="plan-label">Last Payment</span>
+                            <span class="plan-value" id="lastPayment">11-Nov-2024</span>
+                        </div>
+                        <div class="plan-item">
+                            <span class="plan-label">Next Due Date</span>
+                            <span class="plan-value text-warning" id="nextDue">25-Dec-2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Agent & Legal Details -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-user-tie me-2"></i>Agent & Legal Details</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="agent-item">
+                            <span class="agent-label">Assigned Agent</span>
+                            <span class="agent-value" id="agentName">Izma Akram</span>
+                        </div>
+                        <div class="agent-item">
+                            <span class="agent-label">Agent Contact</span>
+                            <span class="agent-value" id="agentContact">+92-333-1122334</span>
+                        </div>
+                        <div class="agent-item">
+                            <span class="agent-label">Registration No</span>
+                            <span class="agent-value" id="registrationNo">LUX-2024-001</span>
+                        </div>
+                        <div class="agent-item">
+                            <span class="agent-label">Agreement Date</span>
+                            <span class="agent-value" id="agreementDate">11-Nov-2024</span>
+                        </div>
+                        <div class="agent-item">
+                            <span class="agent-label">Legal Status</span>
+                            <span class="badge bg-success" id="legalStatus">Verified</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Payment History -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-history me-2"></i>Recent Payment History</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Amount</th>
+                                        <th>Method</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="paymentHistory">
+                                    <tr>
+                                        <td>11-Nov-2024</td>
+                                        <td>Rs. 100,000</td>
+                                        <td>Online</td>
+                                        <td><span class="badge bg-success">Cleared</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        window.onload = function() {
+            loadDashboard();
+        };
+    </script>
+</body>
+</html>
