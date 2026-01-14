@@ -12,16 +12,16 @@ const clients = [
         plotPrice: 3495000,
         downPayment: 690000,
         downPaymentAfterDiscount: 600000,
-        downPaymentPaid: 350000,
+        downPaymentPaid: 600000,
         downPaymentInstallments: 3,
-        downPaymentPaidInstallments: 2,
+        downPaymentPaidInstallments: 3,
         quarterlyInstallment: 175000,
         quarterlyInstallments: 15,
         quarterlyPaidInstallments: 0,
         finalInstallment: 180000,
-        downPaymentCompleted: false,
-        lastPaymentDate: "25-Dec-2024",
-        nextDueDate: "25-Dec-2024",
+        downPaymentCompleted: true,
+        lastPaymentDate: "11-Jan-2025",
+        nextDueDate: "11-Feb-2025",
         registrationNo: "LUX-2024-001",
         agreementDate: "11-Nov-2024",
         legalStatus: "Verified",
@@ -39,13 +39,14 @@ const clients = [
             agentPhone: "+92 330 0788828"
         },
         paymentHistory: [
+            { date: "11-Jan-2025", amount: 250000, method: "Online", receiptNo: "LUX-0125", status: "Cleared" },
             { date: "25-Dec-2024", amount: 250000, method: "Online", receiptNo: "LUX-1225", status: "Cleared" },
             { date: "11-Nov-2024", amount: 100000, method: "Online", receiptNo: "LUX-1124", status: "Cleared" }
         ],
         downPaymentSchedule: [
             { installment: 1, dueDate: "11-Nov-2024", amount: 100000, status: "paid" },
             { installment: 2, dueDate: "25-Dec-2024", amount: 250000, status: "paid" },
-            { installment: 3, dueDate: "11-Jan-2025", amount: 250000, status: "pending" }
+            { installment: 3, dueDate: "11-Jan-2025", amount: 250000, status: "paid" }
         ],
         quarterlySchedule: [
             { quarter: 1, dueDate: "11-Feb-2025", amount: 175000, status: "pending" },
